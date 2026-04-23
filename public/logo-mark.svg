@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" role="img" aria-label="Caledonia Trails mark">
+  <defs>
+    <linearGradient id="m-sun" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fdf3c4"/>
+      <stop offset="100%" stop-color="#c9a961"/>
+    </linearGradient>
+    <linearGradient id="m-back" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#560027"/>
+      <stop offset="100%" stop-color="#880e4f"/>
+    </linearGradient>
+    <linearGradient id="m-front" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#c2185b"/>
+      <stop offset="100%" stop-color="#e91e8c"/>
+    </linearGradient>
+    <clipPath id="circle-clip">
+      <circle cx="70" cy="70" r="60"/>
+    </clipPath>
+  </defs>
+
+  <!-- Gold outer rings -->
+  <circle cx="70" cy="70" r="66" fill="none" stroke="#c9a961" stroke-width="1.5"/>
+  <circle cx="70" cy="70" r="62" fill="none" stroke="#c9a961" stroke-width="0.5" opacity="0.6"/>
+
+  <!-- Cream background inside -->
+  <circle cx="70" cy="70" r="60" fill="#fdf9f3"/>
+
+  <!-- Scene clipped to circle -->
+  <g clip-path="url(#circle-clip)">
+    <!-- Sun -->
+    <circle cx="86" cy="60" r="13" fill="url(#m-sun)"/>
+
+    <!-- Back peak -->
+    <path d="M30 118 L76 24 L122 118 Z" fill="url(#m-back)"/>
+    <!-- Snow cap -->
+    <path d="M66 42 L76 24 L86 42 L80 46 L76 38 L72 46 Z" fill="#fdf3c4" opacity="0.95"/>
+
+    <!-- Front hill -->
+    <path d="M4 118 Q26 70, 48 78 Q64 84, 72 118 Z" fill="url(#m-front)"/>
+
+    <!-- Horizon -->
+    <line x1="0" y1="118" x2="140" y2="118" stroke="#c9a961" stroke-width="1.2"/>
+  </g>
+</svg>

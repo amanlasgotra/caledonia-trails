@@ -1,0 +1,598 @@
+<!-- ══════════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════════ -->
+<nav class="navbar" [class.scrolled]="true">
+  <div class="nav-inner">
+    <div class="nav-brand" (click)="scrollTo('home')">
+      <img class="brand-logo" src="logo-badge.png" alt="" />
+      <div class="brand-text">
+        <span class="brand-main">Caledonia Trails</span>
+        <span class="brand-sub">Scotland · Mile by Mile</span>
+      </div>
+    </div>
+
+    <div class="nav-links" [class.open]="mobileMenuOpen()">
+      <button (click)="scrollTo('home')" [class.active]="activeNav()==='home'">Home</button>
+      <button (click)="scrollTo('about')" [class.active]="activeNav()==='about'">About</button>
+      <button (click)="scrollTo('packages')" [class.active]="activeNav()==='packages'">Packages</button>
+      <button (click)="scrollTo('included')" [class.active]="activeNav()==='included'">What's Included</button>
+      <button (click)="scrollTo('testimonials')" [class.active]="activeNav()==='testimonials'">Reviews</button>
+      <button class="nav-cta" (click)="scrollTo('contact')">Book Now</button>
+    </div>
+
+    <button class="hamburger" (click)="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════════ -->
+<section id="home" class="hero">
+  <div class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span>✦</span> Fully Private Scotland Experiences <span>✦</span>
+    </div>
+
+    <h1 class="hero-title">
+      Discover the <em>Wild</em><br>Scottish Highlands
+    </h1>
+
+    <p class="hero-desc">
+      Private 7-seater SUV tours departing directly from your Airbnb.<br>
+      Glencoe, Skye, Loch Ness & beyond — crafted just for you.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn-hero-primary" (click)="scrollTo('packages')">
+        Explore Packages
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-hero-outline" (click)="scrollTo('about')">
+        Our Story
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      @for (stat of stats; track stat.label) {
+        <div class="hero-stat">
+          <span class="stat-value">{{ stat.value }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="hero-scroll" (click)="scrollTo('about')">
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     ABOUT
+══════════════════════════════════════════════════════════ -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-card-main">
+          <div class="about-emoji-big">🏴󠁧󠁢󠁳󠁣󠁴󠁿</div>
+          <h3>Scotland's Most Personal Tour Experience</h3>
+          <p>Hosted from our own Airbnb base</p>
+        </div>
+        <div class="about-card-float about-card-float--1">
+          <span>🔑</span>
+          <div>
+            <strong>Airbnb Base</strong>
+            <small>Your home in the Highlands</small>
+          </div>
+        </div>
+        <div class="about-card-float about-card-float--2">
+          <span>⭐</span>
+          <div>
+            <strong>100% Private</strong>
+            <small>Just your group, always</small>
+          </div>
+        </div>
+        <div class="about-card-float about-card-float--3">
+          <span>🗓️</span>
+          <div>
+            <strong>1–6 Day Tours</strong>
+            <small>Six packages available</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Two Locals, One SUV,<br>Infinite Adventures</h2>
+        <p class="about-text">
+          We're two passionate Scots with our own Airbnb and a premium 7-seater SUV,
+          and a mission: to give visitors the Scotland experience that tour buses simply can't.
+        </p>
+        <p class="about-text">
+          Every journey is fully private — your group, your pace, our expertise.
+          We drive, we guide, we book the restaurants, arrange the hotels and create
+          bespoke memories across the most dramatic landscape in Europe.
+        </p>
+        <p class="about-text">
+          From a single day in Glencoe to a six-day epic across the North Coast 500,
+          we offer six carefully crafted packages that blend iconic landmarks with
+          hidden gems only locals know.
+        </p>
+
+        <div class="about-pillars">
+          <div class="pillar">
+            <span class="pillar-icon">🎯</span>
+            <span>100% Private — No Strangers</span>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">🚗</span>
+            <span>Premium 7-Seater SUV</span>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">📍</span>
+            <span>Departs from Your Airbnb</span>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon">🔧</span>
+            <span>Fully Customisable Pace</span>
+          </div>
+        </div>
+
+        <button class="btn-primary-pink" (click)="scrollTo('packages')">
+          View All Packages
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     PACKAGES
+══════════════════════════════════════════════════════════ -->
+<section id="packages" class="packages-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Tour Packages</span>
+      <h2 class="section-title">Choose Your Highland Adventure</h2>
+      <p class="section-subtitle">
+        Six carefully crafted private experiences — from a single golden day in Glencoe
+        to a six-day odyssey across the full Scottish Highlands.
+      </p>
+    </div>
+
+    <div class="packages-grid">
+      @for (pkg of packages; track pkg.id) {
+        <div class="package-card" [class.featured]="pkg.featured" (click)="openPackage(pkg)">
+          @if (pkg.featured) {
+            <div class="featured-ribbon">Most Popular</div>
+          }
+
+          <div class="pkg-header" [style.background]="'linear-gradient(135deg, ' + pkg.color + 'dd, ' + pkg.color + ')'">
+            <div class="pkg-emoji">{{ pkg.emoji }}</div>
+            <div class="pkg-duration">{{ pkg.duration }}</div>
+          </div>
+
+          <div class="pkg-body">
+            <h3 class="pkg-name">{{ pkg.name }}</h3>
+            <p class="pkg-tagline">{{ pkg.tagline }}</p>
+
+            <div class="pkg-route">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              {{ pkg.route }}
+            </div>
+
+            <div class="pkg-highlights">
+              @for (h of pkg.highlights.slice(0, 3); track h) {
+                <span class="highlight-tag">{{ h }}</span>
+              }
+            </div>
+
+            <div class="pkg-pricing-preview">
+              <div class="price-from">flat rate</div>
+              <div class="price-amount">{{ pkg.price }}</div>
+              <div class="price-info">{{ pkg.priceNote }}</div>
+            </div>
+
+            <div class="pkg-footer">
+              <span class="pkg-best-for">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                {{ pkg.bestFor }}
+              </span>
+              <button class="view-btn">
+                View Details
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     WHAT'S INCLUDED
+══════════════════════════════════════════════════════════ -->
+<section id="included" class="included-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">What's Included</span>
+      <h2 class="section-title">Everything Taken Care Of</h2>
+      <p class="section-subtitle">
+        Every detail is handled so you can focus entirely on experiencing the magic of Scotland.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      @for (f of features; track f.title) {
+        <div class="feature-card">
+          <div class="feature-icon">{{ f.icon }}</div>
+          <h4 class="feature-title">{{ f.title }}</h4>
+          <p class="feature-desc">{{ f.desc }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="included-banner">
+      <div class="included-banner-text">
+        <h3>All packages include private SUV transport, scenic stops,<br>photography opportunities & local Highland expertise</h3>
+        <p>Multi-day packages additionally include accommodation, restaurant bookings, distillery visits & lochside bonfires</p>
+      </div>
+      <button class="btn-primary-pink" (click)="scrollTo('packages')">
+        See All Packages
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════════════════════ -->
+<section id="testimonials" class="testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Guest Stories</span>
+      <h2 class="section-title">What Our Guests Say</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      @for (t of testimonials; track t.name) {
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            @for (s of getStars(t.rating); track $index) {
+              <span>★</span>
+            }
+          </div>
+          <p class="testimonial-text">"{{ t.text }}"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">{{ t.name.charAt(0) }}</div>
+            <div class="author-info">
+              <strong>{{ t.name }}</strong>
+              <span>{{ t.origin }} · {{ t.package }}</span>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     COMPARISON TABLE
+══════════════════════════════════════════════════════════ -->
+<section class="comparison-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Package Comparison</span>
+      <h2 class="section-title">Find Your Perfect Match</h2>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Package</th>
+            <th>Duration</th>
+            <th>Highlights</th>
+            <th>Flat Price</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pkg of packages; track pkg.id) {
+            <tr [class.featured-row]="pkg.featured">
+              <td>
+                <div class="table-pkg-name">
+                  <span class="table-emoji">{{ pkg.emoji }}</span>
+                  <div>
+                    <strong>{{ pkg.name }}</strong>
+                    @if (pkg.featured) {
+                      <span class="popular-badge">Popular</span>
+                    }
+                  </div>
+                </div>
+              </td>
+              <td>{{ pkg.duration }}</td>
+              <td class="highlights-cell">{{ pkg.highlights.slice(0, 2).join(' · ') }}</td>
+              <td class="price-cell price-cell--highlight">{{ pkg.price }}</td>
+              <td>
+                <button class="table-view-btn" (click)="openPackage(pkg)">View</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONTACT / BOOKING
+══════════════════════════════════════════════════════════ -->
+<section id="contact" class="contact-section">
+  <div class="contact-bg"></div>
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="section-label-light">Get In Touch</span>
+        <h2 class="contact-title">Ready for Your<br>Highland Adventure?</h2>
+        <p class="contact-desc">
+          Message us with your preferred dates, group size and package interest.
+          We'll confirm availability and personalise your Highland experience within 24 hours.
+        </p>
+
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div>
+              <strong>Based In</strong>
+              <span>Scottish Highlands, Scotland</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🚗</span>
+            <div>
+              <strong>Departs From</strong>
+              <span>Your Airbnb / Accommodation</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">👥</span>
+            <div>
+              <strong>Group Size</strong>
+              <span>1 to 6 guests (fully private)</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">💬</span>
+            <div>
+              <strong>Response Time</strong>
+              <span>Within 24 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <h3>Enquire About a Package</h3>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Sarah & Tom" />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Package</label>
+            <select>
+              <option value="">Select a package</option>
+              @for (pkg of packages; track pkg.id) {
+                <option [value]="pkg.id">{{ pkg.name }} ({{ pkg.duration }})</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Group Size</label>
+            <select>
+              <option>2 guests</option>
+              <option>3 guests</option>
+              <option>4 guests</option>
+              <option>5 guests</option>
+              <option>6 guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Preferred Dates</label>
+          <input type="text" placeholder="e.g. June 15–20 2025" />
+        </div>
+        <div class="form-group">
+          <label>Message (optional)</label>
+          <textarea rows="3" placeholder="Tell us about any special requests or questions..."></textarea>
+        </div>
+        <button class="btn-form-submit">
+          Send Enquiry
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+        </button>
+        <p class="form-note">No payment required to enquire. We'll confirm availability first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-brand">
+          <img class="brand-logo brand-logo-footer" src="logo-badge.png" alt="Caledonia Trails" />
+        </div>
+        <p>Private Highland tours departing from your Airbnb. <br>Scotland, unforgettable.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Packages</h4>
+        @for (pkg of packages; track pkg.id) {
+          <button (click)="openPackage(pkg)">{{ pkg.name }}</button>
+        }
+      </div>
+
+      <div class="footer-links">
+        <h4>Information</h4>
+        <button (click)="scrollTo('about')">About Us</button>
+        <button (click)="scrollTo('included')">What's Included</button>
+        <button (click)="scrollTo('testimonials')">Guest Reviews</button>
+        <button (click)="scrollTo('contact')">Book a Tour</button>
+      </div>
+
+      <div class="footer-cta">
+        <h4>Ready to Explore?</h4>
+        <p>Scotland's Highlands are waiting. Message us today.</p>
+        <button class="btn-primary-pink" (click)="scrollTo('contact')">Enquire Now</button>
+        <div class="footer-badges">
+          <span>🏆 5-Star Rated</span>
+          <span>🔒 100% Private</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Caledonia Trails. All rights reserved.</p>
+      <p>Crafted with ❤️ for the Scottish Highlands</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     PACKAGE MODAL
+══════════════════════════════════════════════════════════ -->
+@if (selectedPackage()) {
+  <div class="modal-backdrop" (click)="closePackage()">
+    <div class="modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header" [style.background]="'linear-gradient(135deg, ' + selectedPackage()!.color + 'ee, ' + selectedPackage()!.color + ')'">
+        <button class="modal-close" (click)="closePackage()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="modal-header-content">
+          <div class="modal-emoji">{{ selectedPackage()!.emoji }}</div>
+          <div>
+            <div class="modal-duration-tag">{{ selectedPackage()!.duration }}</div>
+            <h2 class="modal-title">{{ selectedPackage()!.name }}</h2>
+            <p class="modal-tagline">{{ selectedPackage()!.tagline }}</p>
+          </div>
+        </div>
+        <div class="modal-route-info">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            {{ selectedPackage()!.route }}
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            {{ selectedPackage()!.bestFor }}
+          </span>
+        </div>
+      </div>
+
+      <div class="modal-tabs">
+        <button [class.active]="activeTab()===0" (click)="activeTab.set(0)">Itinerary</button>
+        <button [class.active]="activeTab()===1" (click)="activeTab.set(1)">Pricing</button>
+        <button [class.active]="activeTab()===2" (click)="activeTab.set(2)">What's Included</button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- ITINERARY TAB -->
+        @if (activeTab() === 0) {
+          <div class="tab-content">
+            @for (day of selectedPackage()!.itinerary; track day.day) {
+              <div class="itinerary-day">
+                <div class="day-header">
+                  <div class="day-badge">Day {{ day.day }}</div>
+                  <h4 class="day-title">{{ day.title }}</h4>
+                </div>
+                <div class="timeline">
+                  @for (stop of day.stops; track stop.time) {
+                    <div class="timeline-item">
+                      <div class="timeline-dot"></div>
+                      <div class="timeline-time">{{ stop.time }}</div>
+                      <div class="timeline-place">{{ stop.place }}</div>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- PRICING TAB -->
+        @if (activeTab() === 1) {
+          <div class="tab-content">
+            <p class="pricing-intro">One flat rate for the whole private group — not per person.</p>
+            <div class="pricing-cards pricing-cards--single">
+              <div class="pricing-card">
+                <div class="pricing-guests">{{ selectedPackage()!.duration }} · Private Trip</div>
+                <div class="pricing-price">{{ selectedPackage()!.price }}</div>
+                <div class="pricing-per">{{ selectedPackage()!.priceNote }}</div>
+                <div class="pricing-note">£499 for 1 day + £450 per extra day</div>
+                <button class="btn-book" (click)="scrollTo('contact'); closePackage()">Enquire About This</button>
+              </div>
+            </div>
+            <div class="pricing-disclaimer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+              Flat price per private trip — up to 6 guests included. No hidden extras. Multi-day tours include accommodation, meals & bonfire nights.
+            </div>
+          </div>
+        }
+
+        <!-- INCLUDED TAB -->
+        @if (activeTab() === 2) {
+          <div class="tab-content">
+            <div class="included-list">
+              @for (item of selectedPackage()!.included; track item) {
+                <div class="included-item">
+                  <span class="included-check">✓</span>
+                  <span>{{ item }}</span>
+                </div>
+              }
+            </div>
+            <div class="always-included">
+              <h4>Always Included on Every Tour</h4>
+              <div class="always-grid">
+                <div><span>✓</span> Private 7-seater SUV</div>
+                <div><span>✓</span> Dedicated driver/host</div>
+                <div><span>✓</span> Route planning</div>
+                <div><span>✓</span> Scenic photography stops</div>
+                <div><span>✓</span> Local Highland knowledge</div>
+                <div><span>✓</span> Flexible pacing</div>
+              </div>
+            </div>
+          </div>
+        }
+
+      </div>
+
+      <div class="modal-footer-actions">
+        <button class="btn-modal-book" (click)="scrollTo('contact'); closePackage()">
+          Enquire About This Package
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+}
